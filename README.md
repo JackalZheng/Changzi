@@ -30,6 +30,14 @@ https://github.com/BYVoid/OpenCC
 
 =======================================================
 
+IansuiMOE-Regular-S.ttf
+IansuiMOE-Mono-Regular-S.ttf
+
+芫荽教育部 -S，逐字轉換、一簡多繁保留簡體，2026-10-20 建置
+
+
+=======================================================
+
 TamperMonkey腳本
 
 Iansuimonoplus-W.user.js（Iansuimonoplus-W-Regular.woff2）
