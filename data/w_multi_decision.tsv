@@ -1,0 +1,81 @@
+source	source_codepoint	group	stmulti_loc	candidates	candidate_in_4808	common_candidates	n_common	decision	target	target_codepoint	reason
+里	U+91CC	STMulti1	STMulti1.txt:2	里/裡	Y/Y	里/裡	2	保留	里	U+91CC	候選中有 2 個常用字（里/裡），維持簡體
+吁	U+5401	STMulti1	STMulti1.txt:3	籲/吁	Y/Y	籲/吁	2	保留	吁	U+5401	候選中有 2 個常用字（籲/吁），維持簡體
+干	U+5E72	STMulti1	STMulti1.txt:4	干/幹/乾/榦	Y/Y/Y/N	干/幹/乾	3	保留	干	U+5E72	候選中有 3 個常用字（干/幹/乾），維持簡體
+皂	U+7682	STMulti1	STMulti1.txt:5	皂/皁	Y/N	皂	1	保留	皂	U+7682	候選中恰好一個常用字，且即簡體本身，無需改 cmap
+栗	U+6817	STMulti1	STMulti1.txt:6	栗/慄	Y/Y	栗/慄	2	保留	栗	U+6817	候選中有 2 個常用字（栗/慄），維持簡體
+游	U+6E38	STMulti1	STMulti1.txt:7	游/遊	Y/Y	游/遊	2	保留	游	U+6E38	候選中有 2 個常用字（游/遊），維持簡體
+斗	U+6597	STMulti1	STMulti1.txt:8	斗/鬥/鬭	Y/Y/N	斗/鬥	2	保留	斗	U+6597	候選中有 2 個常用字（斗/鬥），維持簡體
+吃	U+5403	STMulti1	STMulti1.txt:9	吃/喫	Y/N	吃	1	保留	吃	U+5403	候選中恰好一個常用字，且即簡體本身，無需改 cmap
+余	U+4F59	STMulti1	STMulti1.txt:10	余/餘	Y/Y	余/餘	2	保留	余	U+4F59	候選中有 2 個常用字（余/餘），維持簡體
+淀	U+6DC0	STMulti1	STMulti1.txt:11	澱/淀	Y/N	澱	1	替換	澱	U+6FB1	候選中恰好一個常用字「澱」，簡體碼位改連至該字形
+采	U+91C7	STMulti1	STMulti1.txt:12	采/採/寀	Y/Y/N	采/採	2	保留	采	U+91C7	候選中有 2 個常用字（采/採），維持簡體
+辟	U+8F9F	STMulti1	STMulti1.txt:13	闢/辟	Y/Y	闢/辟	2	保留	辟	U+8F9F	候選中有 2 個常用字（闢/辟），維持簡體
+苹	U+82F9	STMulti1	STMulti1.txt:14	蘋/苹	Y/N	蘋	1	替換	蘋	U+860B	候選中恰好一個常用字「蘋」，簡體碼位改連至該字形
+范	U+8303	STMulti1	STMulti1.txt:15	范/範	Y/Y	范/範	2	保留	范	U+8303	候選中有 2 個常用字（范/範），維持簡體
+准	U+51C6	STMulti1	STMulti1.txt:16	准/準	Y/Y	准/準	2	保留	准	U+51C6	候選中有 2 個常用字（准/準），維持簡體
+几	U+51E0	STMulti1	STMulti1.txt:17	几/幾	Y/Y	几/幾	2	保留	几	U+51E0	候選中有 2 個常用字（几/幾），維持簡體
+厂	U+5382	STMulti1	STMulti1.txt:18	廠/厂	Y/N	廠	1	替換	廠	U+5EE0	候選中恰好一個常用字「廠」，簡體碼位改連至該字形
+划	U+5212	STMulti1	STMulti1.txt:19	划/劃	Y/Y	划/劃	2	保留	划	U+5212	候選中有 2 個常用字（划/劃），維持簡體
+占	U+5360	STMulti1	STMulti1.txt:20	占/佔	Y/Y	占/佔	2	保留	占	U+5360	候選中有 2 個常用字（占/佔），維持簡體
+台	U+53F0	STMulti1	STMulti1.txt:21	台/臺/檯/颱	Y/Y/N/Y	台/臺/颱	3	保留	台	U+53F0	候選中有 3 個常用字（台/臺/颱），維持簡體
+后	U+540E	STMulti1	STMulti1.txt:22	后/後	Y/Y	后/後	2	保留	后	U+540E	候選中有 2 個常用字（后/後），維持簡體
+岩	U+5CA9	STMulti1	STMulti1.txt:23	岩/巖	Y/Y	岩/巖	2	保留	岩	U+5CA9	候選中有 2 個常用字（岩/巖），維持簡體
+岳	U+5CB3	STMulti1	STMulti1.txt:24	岳/嶽	Y/Y	岳/嶽	2	保留	岳	U+5CB3	候選中有 2 個常用字（岳/嶽），維持簡體
+党	U+515A	STMulti1	STMulti1.txt:25	黨/党	Y/N	黨	1	替換	黨	U+9EE8	候選中恰好一個常用字「黨」，簡體碼位改連至該字形
+夸	U+5938	STMulti1	STMulti1.txt:26	夸/誇	Y/Y	夸/誇	2	保留	夸	U+5938	候選中有 2 個常用字（夸/誇），維持簡體
+咨	U+54A8	STMulti1	STMulti1.txt:27	咨/諮	Y/Y	咨/諮	2	保留	咨	U+54A8	候選中有 2 個常用字（咨/諮），維持簡體
+尸	U+5C38	STMulti1	STMulti1.txt:28	屍/尸	Y/Y	屍/尸	2	保留	尸	U+5C38	候選中有 2 個常用字（屍/尸），維持簡體
+征	U+5F81	STMulti1	STMulti1.txt:29	征/徵	Y/Y	征/徵	2	保留	征	U+5F81	候選中有 2 個常用字（征/徵），維持簡體
+杰	U+6770	STMulti1	STMulti1.txt:30	杰/傑	Y/Y	杰/傑	2	保留	杰	U+6770	候選中有 2 個常用字（杰/傑），維持簡體
+愿	U+613F	STMulti1	STMulti1.txt:31	願/愿	Y/Y	願/愿	2	保留	愿	U+613F	候選中有 2 個常用字（願/愿），維持簡體
+万	U+4E07	STMulti1	STMulti1.txt:32	萬/万	Y/N	萬	1	替換	萬	U+842C	候選中恰好一個常用字「萬」，簡體碼位改連至該字形
+丑	U+4E11	STMulti1	STMulti1.txt:33	丑/醜	Y/Y	丑/醜	2	保留	丑	U+4E11	候選中有 2 個常用字（丑/醜），維持簡體
+丰	U+4E30	STMulti1	STMulti1.txt:34	丰/豐	N/Y	豐	1	替換	豐	U+8C50	候選中恰好一個常用字「豐」，簡體碼位改連至該字形
+伙	U+4F19	STMulti1	STMulti1.txt:35	伙/夥	Y/Y	伙/夥	2	保留	伙	U+4F19	候選中有 2 個常用字（伙/夥），維持簡體
+于	U+4E8E	STMulti1	STMulti1.txt:36	于/於	Y/Y	于/於	2	保留	于	U+4E8E	候選中有 2 個常用字（于/於），維持簡體
+云	U+4E91	STMulti1	STMulti1.txt:37	云/雲	Y/Y	云/雲	2	保留	云	U+4E91	候選中有 2 個常用字（云/雲），維持簡體
+仆	U+4EC6	STMulti1	STMulti1.txt:38	仆/僕	Y/Y	仆/僕	2	保留	仆	U+4EC6	候選中有 2 個常用字（仆/僕），維持簡體
+佣	U+4F63	STMulti1	STMulti1.txt:39	佣/傭	Y/Y	佣/傭	2	保留	佣	U+4F63	候選中有 2 個常用字（佣/傭），維持簡體
+郁	U+90C1	STMulti1	STMulti1.txt:40	郁/鬱	Y/Y	郁/鬱	2	保留	郁	U+90C1	候選中有 2 個常用字（郁/鬱），維持簡體
+朴	U+6734	STMulti1	STMulti1.txt:41	朴/樸	Y/Y	朴/樸	2	保留	朴	U+6734	候選中有 2 個常用字（朴/樸），維持簡體
+腌	U+814C	STMulti1	STMulti1.txt:42	醃/腌	Y/N	醃	1	替換	醃	U+9183	候選中恰好一個常用字「醃」，簡體碼位改連至該字形
+凶	U+51F6	STMulti1	STMulti1.txt:43	凶/兇	Y/Y	凶/兇	2	保留	凶	U+51F6	候選中有 2 個常用字（凶/兇），維持簡體
+帘	U+5E18	STMulti1	STMulti1.txt:44	簾/帘	Y/Y	簾/帘	2	保留	帘	U+5E18	候選中有 2 個常用字（簾/帘），維持簡體
+咸	U+54B8	STMulti1	STMulti1.txt:45	咸/鹹	Y/Y	咸/鹹	2	保留	咸	U+54B8	候選中有 2 個常用字（咸/鹹），維持簡體
+种	U+79CD	STMulti1	STMulti1.txt:46	種	Y	種	1	替換	種	U+7A2E	候選中恰好一個常用字「種」，簡體碼位改連至該字形
+筑	U+7B51	STMulti1	STMulti1.txt:47	築/筑	Y/N	築	1	替換	築	U+7BC9	候選中恰好一個常用字「築」，簡體碼位改連至該字形
+涂	U+6D82	STMulti1	STMulti1.txt:48	涂/塗	N/Y	塗	1	保留	涂	U+6D82	指定：保留涂（取消依常用字表之涂→塗）
+杠	U+6760	STMulti1	STMulti1.txt:49	槓/杠	Y/N	槓	1	替換	槓	U+69D3	候選中恰好一個常用字「槓」，簡體碼位改連至該字形
+托	U+6258	STMulti1	STMulti1.txt:50	托/託	Y/Y	托/託	2	保留	托	U+6258	候選中有 2 個常用字（托/託），維持簡體
+据	U+636E	STMulti1	STMulti1.txt:51	據/据	Y/N	據	1	替換	據	U+64DA	候選中恰好一個常用字「據」，簡體碼位改連至該字形
+柜	U+67DC	STMulti1	STMulti1.txt:52	櫃	Y	櫃	1	替換	櫃	U+6AC3	候選中恰好一個常用字「櫃」，簡體碼位改連至該字形
+涌	U+6D8C	STMulti1	STMulti1.txt:53	湧/涌	Y/N	湧	1	替換	湧	U+6E67	候選中恰好一個常用字「湧」，簡體碼位改連至該字形
+跖	U+8DD6	STMulti1	STMulti1.txt:54	蹠/跖	N/N		0	保留	跖	U+8DD6	確認維持原字。蹠、跖都不在4808常用字表。
+熏	U+718F	STMulti1	STMulti1.txt:55	熏/燻	N/Y	燻	1	替換	燻	U+71FB	候選中恰好一個常用字「燻」，簡體碼位改連至該字形
+侄	U+4F84	STMulti1	STMulti1.txt:56	侄/姪	N/Y	姪	1	替換	姪	U+59EA	候選中恰好一個常用字「姪」，簡體碼位改連至該字形
+烟	U+70DF	STMulti2	STMulti2.txt:2	煙/菸	Y/Y	煙/菸	2	保留	烟	U+70DF	候選中有 2 個常用字（煙/菸），維持簡體
+腊	U+814A	STMulti2	STMulti2.txt:3	臘/腊	Y/N	臘	1	替換	臘	U+81D8	候選中恰好一個常用字「臘」，簡體碼位改連至該字形
+广	U+5E7F	STMulti2	STMulti2.txt:4	廣/广	Y/N	廣	1	替換	廣	U+5EE3	候選中恰好一個常用字「廣」，簡體碼位改連至該字形
+荐	U+8350	STMulti2	STMulti2.txt:5	薦/荐	N/Y	荐	1	替換	薦	U+85A6	指定：荐→薦（薦不在教育部4808常用字表，依決定加入替換）
+虫	U+866B	STMulti2	STMulti2.txt:6	蟲/虫	Y/Y	蟲/虫	2	保留	虫	U+866B	候選中有 2 個常用字（蟲/虫），維持簡體
+膻	U+81BB	STMulti2	STMulti2.txt:7	羶/膻	Y/N	羶	1	替換	羶	U+7FB6	候選中恰好一個常用字「羶」，簡體碼位改連至該字形
+确	U+786E	STMulti2	STMulti2.txt:8	確	Y	確	1	替換	確	U+78BA	候選中恰好一個常用字「確」，簡體碼位改連至該字形
+适	U+9002	STMulti2	STMulti2.txt:9	適/适	Y/N	適	1	替換	適	U+9069	候選中恰好一個常用字「適」，簡體碼位改連至該字形
+胜	U+80DC	STMulti2	STMulti2.txt:10	勝/胜	Y/N	勝	1	替換	勝	U+52DD	候選中恰好一個常用字「勝」，簡體碼位改連至該字形
+叶	U+53F6	STMulti2	STMulti2.txt:11	葉/叶	Y/N	葉	1	替換	葉	U+8449	候選中恰好一個常用字「葉」，簡體碼位改連至該字形
+价	U+4EF7	STMulti2	STMulti2.txt:12	價/价	Y/N	價	1	替換	價	U+50F9	候選中恰好一個常用字「價」，簡體碼位改連至該字形
+苧	U+82E7	STMulti2	STMulti2.txt:13	薴	N		0	保留	苧	U+82E7	確認維持原字。候選僅薴且不在4808；苧本身為常用字但不在候選清單，依規則不計入。
+发	U+53D1	STMulti2	STMulti2.txt:14	发/發/髮	N/Y/Y	發/髮	2	保留	发	U+53D1	候選中有 2 個常用字（發/髮），維持簡體
+历	U+5386	STMulti2	STMulti2.txt:15	歷/曆	Y/Y	歷/曆	2	保留	历	U+5386	候選中有 2 個常用字（歷/曆），維持簡體
+坛	U+575B	STMulti2	STMulti2.txt:16	壇/罈	Y/Y	壇/罈	2	保留	坛	U+575B	候選中有 2 個常用字（壇/罈），維持簡體
+复	U+590D	STMulti2	STMulti2.txt:17	復/複/覆/复	Y/Y/Y/N	復/複/覆	3	保留	复	U+590D	候選中有 3 個常用字（復/複/覆），維持簡體
+并	U+5E76	STMulti2	STMulti2.txt:18	並/併/并	Y/Y/Y	並/併/并	3	保留	并	U+5E76	候選中有 3 個常用字（並/併/并），維持簡體
+汇	U+6C47	STMulti2	STMulti2.txt:19	匯/彙	Y/Y	匯/彙	2	保留	汇	U+6C47	候選中有 2 個常用字（匯/彙），維持簡體
+系	U+7CFB	STMulti2	STMulti2.txt:20	系/係/繫	Y/Y/Y	系/係/繫	3	保留	系	U+7CFB	候選中有 3 個常用字（系/係/繫），維持簡體
+脏	U+810F	STMulti2	STMulti2.txt:21	髒/臟	Y/Y	髒/臟	2	保留	脏	U+810F	候選中有 2 個常用字（髒/臟），維持簡體
+钟	U+949F	STMulti2	STMulti2.txt:22	鍾/鐘/鈡	Y/Y/N	鍾/鐘	2	保留	钟	U+949F	候選中有 2 個常用字（鍾/鐘），維持簡體
+借	U+501F	STMulti2	STMulti2.txt:23	借/藉	Y/Y	借/藉	2	保留	借	U+501F	候選中有 2 個常用字（借/藉），維持簡體
+签	U+7B7E	STMulti2	STMulti2.txt:24	簽/籤	Y/Y	簽/籤	2	保留	签	U+7B7E	候選中有 2 個常用字（簽/籤），維持簡體
+冲	U+51B2	STMulti2	STMulti2.txt:25	衝/沖	Y/Y	衝/沖	2	保留	冲	U+51B2	候選中有 2 個常用字（衝/沖），維持簡體
+术	U+672F	STMulti2	STMulti2.txt:26	術/朮	Y/Y	術/朮	2	保留	术	U+672F	候選中有 2 個常用字（術/朮），維持簡體

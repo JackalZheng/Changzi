@@ -1,0 +1,8 @@
+# 字型檔不進 git，改放 GitHub Releases
+*.ttf
+*.otf
+*.woff
+*.woff2
+fonts_out/
+__pycache__/
+*.pyc

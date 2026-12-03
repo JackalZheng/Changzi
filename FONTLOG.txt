@@ -1,0 +1,56 @@
+FONTLOG for Changzi (常字)
+==========================
+
+Changzi is a modified version of Iansui (芫荽), which is itself a derivative of
+Klee One by Fontworks. It is an unofficial, personal derivative and is not
+affiliated with or endorsed by the Iansui Project, Fontworks, or the Ministry
+of Education (Taiwan).
+
+Project:  https://github.com/JackalZheng/Changzi
+License:  SIL Open Font License 1.1 (see OFL.txt). No Reserved Font Name is
+          declared by this project; the upstream Iansui (current) and Klee OFL
+          files declare none either.
+
+Font family names (family / PostScript):
+  Changzi S         / Changzi-Regular-S        常字-S
+  Changzi W         / Changzi-Regular-W        常字-W
+  Changzi Mono S    / ChangziMono-Regular-S    常字等寬-S
+  Changzi Mono W    / ChangziMono-Regular-W    常字等寬-W
+
+Basic design
+------------
+  -S  Character-by-character simplified-to-traditional mapping. The 80
+      characters that map one simplified form to several traditional forms
+      (data/STMulti1.txt, data/STMulti2.txt) keep their simplified shape.
+  -W  Same as -S, but for those 80 characters, if exactly one of the candidate
+      traditional forms is in the Ministry of Education's 4,808 common
+      characters (《常用國字標準字體表》), the simplified code point is
+      relinked to that traditional glyph (24 characters, see README.md and
+      data/w_multi_decision.tsv). Glyph outlines are untouched.
+  All other tables (glyf, GSUB, GPOS, metrics ...) are byte-identical between
+  -S and -W; only cmap and name differ.
+
+ChangeLog
+---------
+v1.0.0 (2026-12-03)
+  - First release under the name Changzi. Fonts are the 2026-10-20 -S build and
+    the 2026-11-30 -W build previously used under the working names
+    "IansuiMOE -S/-W" (芫荽教育部 -S/-W), renamed.
+  - Only the name table and head checkSumAdjustment changed versus those
+    builds: family/full/PostScript names, nameID 0 (copyright), nameID 13/14
+    (license). glyf, cmap, GSUB, GPOS, metrics etc. are byte-identical.
+  - Added scripts/build_changzi.py (parameterised naming, copyright and license
+    via scripts/naming.json) and the data files used by the -W rule.
+  - The earlier "Iansuimonoplus" family (a merge of Iansui, LXGW WenKai GB Lite
+    and Anonymous Pro) is no longer maintained in this repository; its files
+    were removed from main (they remain in git history).
+
+Acknowledgements
+----------------
+  Iansui (芫荽) by But Ko and The Iansui Project Authors
+      https://github.com/ButTaiwan/iansui
+  Klee One by Fontworks Inc. / The Klee Project Authors
+      https://github.com/fontworks-fonts/Klee
+      ("Klee" is a trademark of Fontworks.)
+  《常用國字標準字體表》 (4,808 common characters), Ministry of Education,
+      Taiwan, via https://language.moe.gov.tw/material/info?m=9fe3ff5a-5a8c-4817-9e60-6337dd55a509

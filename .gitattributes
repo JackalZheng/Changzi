@@ -1,0 +1,4 @@
+# 不做換行轉換，確保資料檔與腳本位元組與建置時一致
+* -text
+*.png binary
+*.ods binary

@@ -1,0 +1,9 @@
+{
+  "_comment": "-W 規則之人工決定（2026-11-30，仲佑）。decision 為 null 時只覆寫說明文字。",
+  "overrides": [
+    {"source": "荐", "decision": "替換", "target": "薦", "reason": "指定：荐→薦（薦不在教育部4808常用字表，依決定加入替換）"},
+    {"source": "涂", "decision": "保留", "target": "涂", "reason": "指定：保留涂（取消依常用字表之涂→塗）"},
+    {"source": "苧", "decision": null, "target": null, "reason": "確認維持原字。候選僅薴且不在4808；苧本身為常用字但不在候選清單，依規則不計入。"},
+    {"source": "跖", "decision": null, "target": null, "reason": "確認維持原字。蹠、跖都不在4808常用字表。"}
+  ]
+}

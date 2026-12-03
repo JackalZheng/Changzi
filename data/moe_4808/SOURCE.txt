@@ -1,0 +1,8 @@
+來源：教育部語文成果入口網「常用字下載」（2025-09-16）
+頁面：https://language.moe.gov.tw/material/info?m=9fe3ff5a-5a8c-4817-9e60-6337dd55a509
+ODS：https://language.moe.gov.tw/uploads/files/17694982751710.ods
+PDF：https://language.moe.gov.tw/uploads/files/17694982751288.pdf
+說明：本資料「常用字」欄係指民國71年9月1日教育部公告的《常用國字標準字體表》所收錄之4,808個常用字。
+本機檔案：data/moe_4808/moe_common_4808.csv（由官方 ODS 轉出；ODS 為 moe_common_4808.ods）
+判定方式：以 Unicode 欄位的 4808 個碼位為準（與「常用字」欄有 1 處不一致，見下）。
+不一致：流水序 02149 Unicode 6c69（U+6c69 = 汩）但常用字欄為 汨（0x6c68）。已採用 Unicode 欄。

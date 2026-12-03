@@ -1,0 +1,27 @@
+{
+  "_comment": "字型命名與著作權／授權欄位。改名或改版只需改這個檔，再執行 build_changzi.py。",
+  "unique_id_version": "1.00",
+  "copyright": "Copyright 2025 The Iansui Project Authors (https://github.com/ButTaiwan/iansui). Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee). Copyright 2026 JackalZheng (https://github.com/JackalZheng/Changzi), modified version (derivative of Iansui).",
+  "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+  "license_url": "https://openfontlicense.org/open-font-license-official-text/",
+  "families": {
+    "regular": {
+      "en": "Changzi",
+      "zh_hant": "常字",
+      "zh_hans": "常字",
+      "ps": "Changzi-Regular",
+      "file": "Changzi-Regular"
+    },
+    "mono": {
+      "en": "Changzi Mono",
+      "zh_hant": "常字等寬",
+      "zh_hans": "常字等宽",
+      "ps": "ChangziMono-Regular",
+      "file": "Changzi-Mono-Regular"
+    }
+  },
+  "variant_suffix": {"S": "S", "W": "W"},
+  "zh_hant_langs": ["0x0404", "0x0C04", "0x1404"],
+  "zh_hans_langs": ["0x0804", "0x1004"],
+  "forbidden_in_family_names": ["iansui", "芫荽", "香菜", "klee", "lxgw", "霞鹜", "霞鶩", "anonymous pro"]
+}
