@@ -15,7 +15,7 @@
 | Changzi Mono S | 常字等寬-S | ChangziMono-Regular-S | `Changzi-Mono-Regular-S.ttf` |
 | Changzi Mono W | 常字等寬-W | ChangziMono-Regular-W | `Changzi-Mono-Regular-W.ttf` |
 
-（簡體語系 0x0804／0x1004 的中文名為「常字等宽-S／-W」。）
+簡體語系（0x0804／0x1004）的中文名與繁體相同，皆為「常字等寬-S／-W」。
 
 ## -S 與 -W 的規則
 
