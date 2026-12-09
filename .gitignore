@@ -6,3 +6,16 @@
 fonts_out/
 __pycache__/
 *.pyc
+
+# noto-replace 建置輸出
+noto-replace/output/
+noto-replace/work/fill_plan.json
+noto-replace/fonts/
+noto-replace/**/*.ttc
+noto-replace/**/*.zip
+noto-replace/**/base_cmap.json
+noto-replace/**/stats.json
+noto-replace/**/verify.json
+noto-replace/faces/
+noto-replace/windows/*.ttf
+noto-replace/magisk-module/

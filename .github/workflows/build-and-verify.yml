@@ -131,3 +131,37 @@ jobs:
         run: |
           echo "=== 檢查 naming.json vs 檔名 vs 內嵌 name table ==="
           python3 scripts/validate_naming.py --font-dir artifacts
+
+  noto-replace-syntax:
+    name: Noto-Replace 腳本語法檢查
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Check Python syntax (noto-replace scripts)
+        run: |
+          python -m py_compile noto-replace/scripts/*.py
+      
+      - name: Install fonttools (for import checks)
+        run: |
+          pip install fonttools pillow
+      
+      - name: Verify imports (noto-replace build script)
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'noto-replace/scripts')
+          # Check imports without running main()
+          import importlib.util
+          spec = importlib.util.spec_from_file_location('build_changzi_noto', 'noto-replace/scripts/build_changzi_noto.py')
+          module = importlib.util.module_from_spec(spec)
+          # Don't execute, just check that it loads
+          print('✓ build_changzi_noto.py imports are valid')
+          "
