@@ -172,6 +172,18 @@ python3 scripts/validate_naming.py --font-dir fonts_out
 - [Klee One](https://github.com/fontworks-fonts/Klee)（Fontworks / The Klee Project Authors）。
 - 教育部語文成果入口網。
 
+## Changzi-NotoReplace — Android Noto CJK 取代版
+
+**[noto-replace/](noto-replace/)** 子專案提供完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）與行高度量，補字優先序為：**常字 → Klee One SemiBold（JP 面）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（備援）**。
+
+提供兩個版本：
+- **-S**：以 Changzi-Regular-S 為底，簡體碼位連到繁體字形（有詞組轉換）
+- **plain**：以 IansuiMOE-Regular 為底，保留簡體字形（無簡轉繁）
+
+輸出：`.ttc` 檔（黑體／宋體）、Windows 單檔 `.ttf`、Magisk/KernelSU 模組。詳見 **[noto-replace/README.md](noto-replace/README.md)**。
+
+**注意**：`.ttc` / `.zip` 檔案約 34 MB，發布為 GitHub Release assets，**不 commit 到 git**。建置需下載多個上游字型（Klee、霞鶩文楷、全字庫、Noto），請在本機執行；本專案無 CI 自動建置。
+
 ## 授權
 
 SIL Open Font License 1.1，全文見 [OFL.txt](OFL.txt)，變更紀錄見 [FONTLOG.txt](FONTLOG.txt)。依 OFL，字型檔不得單獨販售；散布時須附 `OFL.txt`（字型內亦已寫入著作權與授權欄位）。
@@ -200,6 +212,8 @@ SIL Open Font License 1.1，全文見 [OFL.txt](OFL.txt)，變更紀錄見 [FONT
 - 字型可嵌入、捆綁於任何軟體（包括商業軟體）散布或販售，只要附上 OFL.txt 授權文件。
 
 詳細條款與常見問答見 [OFL 官方網站](https://openfontlicense.org)。
+
+**noto-replace 子專案授權補充：** 子專案使用的上游字型授權見 [`noto-replace/licenses/`](noto-replace/licenses/)；霞鶩文楷系列有保留字型名稱「霞鶩／LXGW」，本專案輸出字型不使用這些名稱，符合 OFL 要求。
 
 ## 舊檔
 
