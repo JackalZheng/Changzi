@@ -146,7 +146,7 @@ python scripts/render_samples.py output
 **注意**：
 - 兩個版本的模組 ID 不同（`changzi_noto_cjk` vs `changzi_noto_cjk_plain`），安裝時會檢測衝突
 - 只替換 `.ttc` 檔，**不修改** `fonts.xml`（系統設定檔）
-- 測試環境：POCO F5 Pro（mondrian），HyperOS OS3.0.8.0.VMNCNXM，Android 15 / SDK 35，KernelSU 3.4.2
+- **尚未在實際裝置上測試**：字型檔案已通過 OTS / fontTools / HarfBuzz 驗證，並在 Windows 上進行 GDI 渲染測試，但尚未在任何 Android 裝置或模擬器上安裝測試。請自行承擔風險，並務必備份 boot。
 
 ### Windows
 
@@ -205,11 +205,15 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 
 ## 限制與已知問題
 
-1. **裝置測試範圍**：僅在開發者的 POCO F5 Pro（mondrian，Android 15 / HyperOS）上驗證；其他裝置／Android 版本未測試。
+1. **尚未在實際裝置上測試**：字型檔案已通過 OTS（OpenType Sanitizer）、fontTools 完整性檢查與 HarfBuzz 渲染測試，並在 Windows 10/11 上進行 GDI 字型快取與渲染測試（Explorer、記事本、Word），但**尚未在任何 Android 裝置或模擬器上安裝測試**。實際裝置相容性未知；安裝前請務必：
+   - 確認可進入安全模式（開機時連按音量下鍵）
+   - 備份 boot 映像檔
+   - 了解還原步驟
 2. **韓文與日文字形**：來自其他字型（霞鶩文楷 KR、Klee One），並非常字原生字形。
 3. **plain 版本來源**：`IansuiMOE-Regular.ttf` 未公開發布，僅用於生成 plain 版本的預建置檔（Release assets）。
 4. **Windows 字型快取**：雖已改用各自唯一家族名，仍建議清除快取以防混用舊版。
-5. **CI／自動建置**：因檔案大小（~34 MB TTC）與需下載多個上游字型，本專案**不納入 GitHub Actions CI**。建置請在本機執行；產出 `.ttc` / `.ttf` / `.zip` 發布為 Release assets，**不 commit 到 git**。
+5. **檔案大小**：每個輸出 `.ttc` 約 **34 MB**（34.3–34.5 MB），Windows `.ttf` 約 34 MB，Magisk 模組 `.zip` 約 68 MB（含黑體與宋體兩個 TTC）。
+6. **CI／自動建置**：因檔案大小與需下載多個上游字型（總計 100+ MB），本專案**不在 CI 中建置字型**。建置請在本機執行；產出 `.ttc` / `.ttf` / `.zip` 發布為 Release assets，**不 commit 到 git**。Python 腳本的語法檢查已納入 CI。
 
 ## 技術細節
 

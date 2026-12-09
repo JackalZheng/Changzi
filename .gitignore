@@ -3,8 +3,6 @@
 *.otf
 *.woff
 *.woff2
-*.ttc
-*.zip
 fonts_out/
 __pycache__/
 *.pyc
