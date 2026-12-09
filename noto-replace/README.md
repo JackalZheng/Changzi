@@ -146,7 +146,7 @@ python scripts/render_samples.py output
 **注意**：
 - 兩個版本的模組 ID 不同（`changzi_noto_cjk` vs `changzi_noto_cjk_plain`），安裝時會檢測衝突
 - 只替換 `.ttc` 檔，**不修改** `fonts.xml`（系統設定檔）
-- **尚未在實際裝置上測試**：字型檔案已通過 OTS / fontTools / HarfBuzz 驗證，並在 Windows 上進行 GDI 渲染測試，但尚未在任何 Android 裝置或模擬器上安裝測試。請自行承擔風險，並務必備份 boot。
+- **尚未在實際裝置上測試**：字型檔案已通過 OTS / fontTools / HarfBuzz 驗證，並在 Windows 上進行 GDI 探測測試（`GetGlyphIndices` / `TextOut` 在私有測試程序中），但**未**在任何 Android 裝置或模擬器上安裝測試。請自行承擔風險，並務必備份 boot。
 
 ### Windows
 
@@ -166,7 +166,7 @@ python scripts/render_samples.py output
 5. **再次重新開機**
 6. noMeiryoUI 選「常字 plain CJK 繁」（或 `Changzi Plain CJK TC`）→ 套用 → 登出再登入
 
-**為何要清快取**：Windows GDI 字型快取會依家族名索引；若兩個版本共用相同家族名但字形順序不同，Explorer 會混用兩者的字形編號（導致 +3 位移錯誤）。現在兩版本有**各自唯一的家族名與 nameID 3**，可避免此問題，但仍建議清快取以防殘留。
+**為何要清快取**：Windows GDI 字型快取會依家族名索引；若兩個版本共用相同家族名但字形順序不同，可能混用兩者的字形編號（導致 +3 位移錯誤）。現在兩版本有**各自唯一的家族名與 nameID 3**，可避免此問題，但仍建議清快取以防殘留。
 
 **還原**：noMeiryoUI 選回原字型 → 登出入 → 設定 → 字型解除安裝。
 
@@ -205,7 +205,7 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 
 ## 限制與已知問題
 
-1. **尚未在實際裝置上測試**：字型檔案已通過 OTS（OpenType Sanitizer）、fontTools 完整性檢查與 HarfBuzz 渲染測試，並在 Windows 10/11 上進行 GDI 字型快取與渲染測試（Explorer、記事本、Word），但**尚未在任何 Android 裝置或模擬器上安裝測試**。實際裝置相容性未知；安裝前請務必：
+1. **尚未在實際裝置上測試**：字型檔案已通過 OTS（OpenType Sanitizer）、fontTools 完整性檢查與 HarfBuzz 渲染測試，並在 Windows 上進行 GDI 探測測試（使用 `GetGlyphIndices` / `TextOut` 在私有測試程序中以私有字型載入方式驗證；**未**在 Explorer、記事本、Word 等實際應用程式中測試），但**尚未在任何 Android 裝置或模擬器上安裝測試**。實際裝置相容性未知；安裝前請務必：
    - 確認可進入安全模式（開機時連按音量下鍵）
    - 備份 boot 映像檔
    - 了解還原步驟
