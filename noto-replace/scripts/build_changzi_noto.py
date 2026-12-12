@@ -378,30 +378,34 @@ def main():
     
     o = f['OS/2']
     o.usWeightClass = 400
-    o.fsSelection = 0x0040
+    # Option 1A: REGULAR | USE_TYPO_METRICS (requires OS/2.version >= 4)
+    o.fsSelection = 0x00c0
+    if o.version < 4:
+        o.version = 4
     f['head'].macStyle = 0
     o.ulCodePageRange1 |= (1 << 0) | (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20) | (1 << 21)
     o.recalcUnicodeRanges(f)
     o.recalcAvgCharWidth(f)
     f['head'].fontRevision = 1.011
     
-    METRICS = {
-        'sans': dict(asc=1160, desc=-288, winA=1160, winD=288),
-        'serif': dict(asc=1151, desc=-286, winA=1151, winD=286)
-    }
+    # Option 1A: unify hhea / sTypo / usWin to IansuiMOE/Changzi-S line height
+    # (1044/-282/0 → total 1326) so Android apps that prefer sTypo do not overlap.
+    ASC, DESC, WIN_ASC, WIN_DESC = 1044, -282, 1044, 282
     
     def set_metrics(font, kind):
-        m = METRICS[kind]
         h = font['hhea']
-        h.ascent = m['asc']
-        h.descent = m['desc']
+        h.ascent = ASC
+        h.descent = DESC
         h.lineGap = 0
         o = font['OS/2']
-        o.sTypoAscender = 880
-        o.sTypoDescender = -120
+        if o.version < 4:
+            o.version = 4
+        o.fsSelection = 0x00c0  # REGULAR | USE_TYPO_METRICS
+        o.sTypoAscender = ASC
+        o.sTypoDescender = DESC
         o.sTypoLineGap = 0
-        o.usWinAscent = m['winA']
-        o.usWinDescent = m['winD']
+        o.usWinAscent = WIN_ASC
+        o.usWinDescent = WIN_DESC
         v = font['vhea']
         v.ascent = 500
         v.descent = -500
@@ -532,7 +536,7 @@ def create_magisk_module(out_dir, variant, variant_label):
     
     module_id = 'changzi_noto_cjk' if variant == 'S' else 'changzi_noto_cjk_plain'
     module_name = f'Changzi CJK Noto Replace ({variant})'
-    version = '1.0.1-noto1' + ('' if variant == 'S' else '-plain')
+    version = 'v1.0.1-noto2' + ('' if variant == 'S' else '-plain')
     
     module_dir = os.path.join(out_dir, 'magisk-module')
     os.makedirs(module_dir, exist_ok=True)
@@ -541,7 +545,7 @@ def create_magisk_module(out_dir, variant, variant_label):
     prop_content = f'''id={module_id}
 name={module_name}
 version={version}
-versionCode=10101
+versionCode=10102
 author=JackalZheng
 description={variant_label} Android Noto CJK replacement. Installs to /system/fonts. Incompatible with other CJK font modules.
 '''

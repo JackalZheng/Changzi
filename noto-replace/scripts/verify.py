@@ -1,21 +1,76 @@
 import json, sys, os, hashlib, collections, subprocess
 import ots, uharfbuzz as hb
 from fontTools.ttLib import TTFont, TTCollection
-OUT=sys.argv[1]; R={}
+OUT=sys.argv[1]; R={}; FAIL=[]
 BASE=os.environ.get('CZ_BASE','Changzi-Regular-S'); PLAIN=BASE.startswith('IansuiMOE')
+# Option 1A expected metrics (IansuiMOE / Changzi-S line height)
+EXP_HHEA=(1044,-282,0); EXP_TYPO=(1044,-282,0); EXP_WIN=(1044,282); EXP_VHEA=(500,-500,0)
+EXP_FSSEL=0x00c0; USE_TYPO=0x0080
+# CP932/936/949/950 bits in ulCodePageRange1
+CP_BITS=((17,'CP932'),(18,'CP936'),(19,'CP949'),(20,'CP950'))
+
+def check_metrics(label, t, *, expect_codepages=False):
+    o=t['OS/2']
+    got=dict(
+        hhea=(t['hhea'].ascent,t['hhea'].descent,t['hhea'].lineGap),
+        typo=(o.sTypoAscender,o.sTypoDescender,o.sTypoLineGap),
+        win=(o.usWinAscent,o.usWinDescent),
+        vhea=(t['vhea'].ascent,t['vhea'].descent,t['vhea'].lineGap),
+        fsSel=o.fsSelection, os2ver=o.version,
+    )
+    R['metrics '+label]=dict(got, fsSel=hex(got['fsSel']))
+    if got['hhea']!=EXP_HHEA: FAIL.append('%s hhea %s != %s'%(label,got['hhea'],EXP_HHEA))
+    if got['typo']!=EXP_TYPO: FAIL.append('%s sTypo %s != %s'%(label,got['typo'],EXP_TYPO))
+    if got['win']!=EXP_WIN: FAIL.append('%s usWin %s != %s'%(label,got['win'],EXP_WIN))
+    if got['vhea']!=EXP_VHEA: FAIL.append('%s vhea %s != %s'%(label,got['vhea'],EXP_VHEA))
+    if got['fsSel']!=EXP_FSSEL: FAIL.append('%s fsSelection %#x != %#x'%(label,got['fsSel'],EXP_FSSEL))
+    if not (got['fsSel'] & USE_TYPO): FAIL.append('%s USE_TYPO_METRICS bit unset (%#x)'%(label,got['fsSel']))
+    if got['os2ver']<4: FAIL.append('%s OS/2.version %d < 4'%(label,got['os2ver']))
+    if expect_codepages:
+        bits=o.ulCodePageRange1
+        missing=[name for bit,name in CP_BITS if not (bits & (1<<bit))]
+        R['codepages '+label]=hex(bits)
+        if missing: FAIL.append('%s missing codepage bits: %s'%(label,','.join(missing)))
+    return got
+
 # 1 OTS
 for fn in sorted(os.listdir(OUT+'/faces'))+['../NotoSansCJK-Regular.ttc','../NotoSerifCJK-Regular.ttc']:
     p=os.path.join(OUT,'faces',fn)
     r=ots.sanitize(p, os.devnull, capture_output=True)
     R['ots '+os.path.basename(fn)]=(r.returncode, (r.stdout+r.stderr).decode()[-300:].strip())
-# 2 faces / names / glyph counts
+# 2 faces / names / glyph counts + Option 1A metric assertions
 tgt=set(json.load(open('work/target_cps.json')))
 for fn in ('NotoSansCJK-Regular.ttc','NotoSerifCJK-Regular.ttc'):
     c=TTCollection(os.path.join(OUT,fn))
     for i,t in enumerate(c.fonts):
         cm=t.getBestCmap()
-        R['%s[%d]'%(fn,i)]=dict(name=t['name'].getDebugName(6),glyphs=t['maxp'].numGlyphs,cmap=len(cm),missing_vs_noto=len(tgt-set(cm)),
-            hhea=(t['hhea'].ascent,t['hhea'].descent,t['hhea'].lineGap),typo=(t['OS/2'].sTypoAscender,t['OS/2'].sTypoDescender),win=(t['OS/2'].usWinAscent,t['OS/2'].usWinDescent),vhea=(t['vhea'].ascent,t['vhea'].descent,t['vhea'].lineGap),fsSel=hex(t['OS/2'].fsSelection))
+        label='%s[%d]'%(fn,i)
+        m=check_metrics(label, t)
+        R[label]=dict(name=t['name'].getDebugName(6),glyphs=t['maxp'].numGlyphs,cmap=len(cm),missing_vs_noto=len(tgt-set(cm)),
+            hhea=m['hhea'],typo=m['typo'][:2],win=m['win'],vhea=m['vhea'],fsSel=hex(m['fsSel']))
+# 2b Windows TTFs (family names + Option 1A metrics + CP932/936/949/950)
+win_dir=os.path.join(OUT,'windows')
+if os.path.isdir(win_dir):
+    for fn in sorted(os.listdir(win_dir)):
+        if not fn.lower().endswith('.ttf'): continue
+        p=os.path.join(win_dir,fn)
+        t=TTFont(p)
+        label='win '+fn
+        check_metrics(label, t, expect_codepages=True)
+        fam_en=t['name'].getName(1,3,1,0x409)
+        fam_zh=t['name'].getName(1,3,1,0x404)
+        fam_en=fam_en.toUnicode() if fam_en else None
+        fam_zh=fam_zh.toUnicode() if fam_zh else None
+        R['win names '+fn]=dict(en=fam_en,zh=fam_zh)
+        if not fam_en or not fam_en.startswith('Changzi '):
+            FAIL.append('%s unexpected English family name: %r'%(label,fam_en))
+        if not fam_zh or not fam_zh.startswith('常字'):
+            FAIL.append('%s unexpected Chinese family name: %r'%(label,fam_zh))
+        if 'Win' not in fn:
+            FAIL.append('%s filename missing Win marker'%(label))
+        t.close()
+else:
+    R['windows']='skipped (no windows/ dir)'
 # 3 Changzi glyphs unchanged (TC face vs original), outline comparison
 orig=TTFont('src/'+BASE+'.ttf'); oc=orig.getBestCmap(); og=orig['glyf']
 new=TTFont(os.path.join(OUT,'faces','sans_3.ttf')); nc=new.getBestCmap(); ng=new['glyf']
@@ -78,5 +133,10 @@ if PLAIN:
     # 33 GBK simplified gaps filled from LXGW
     import collections
     R['plain unique simplified glyphs']=len(set(cm_[ord(s_)] for s_ in trad))
+R['option_1a_failures']=FAIL
 json.dump(R,open(os.path.join(OUT,'verify.json'),'w'),indent=1,ensure_ascii=False)
 for k,v in R.items(): print(k, v)
+if FAIL:
+    print('OPTION 1A METRIC ASSERTIONS FAILED (%d):'%len(FAIL), file=sys.stderr)
+    for msg in FAIL: print(' -', msg, file=sys.stderr)
+    sys.exit(1)
