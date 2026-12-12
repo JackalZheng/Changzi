@@ -176,11 +176,14 @@ python3 scripts/validate_naming.py --font-dir fonts_out
 
 **[noto-replace/](noto-replace/)** 子專案提供完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）；行高採 Option 1A（`1044/-282`，與 IansuiMOE／Changzi-S 一致），補字優先序為：**常字 → Klee One SemiBold（JP 面）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（備援）**。
 
-提供兩個版本：
-- **-S**：以 Changzi-Regular-S 為底，簡體碼位連到繁體字形（有詞組轉換）
-- **plain**：以 IansuiMOE-Regular 為底，保留簡體字形（無簡轉繁）
+**常字只有單一字體（宋體風格），不另分黑體與宋體。** 同時提供 Sans／Serif 兩個檔名，只是為了頂替 Android 的兩個系統字型檔；內容與內部名稱相同。
 
-輸出：`.ttc` 檔（黑體／宋體）、Windows 單檔 `.ttf`、Magisk/KernelSU 模組。詳見 **[noto-replace/README.md](noto-replace/README.md)**。
+提供三個版本（內部家族名各自獨立；Magisk 模組 ID 互斥）：
+- **plain**：以 IansuiMOE-Regular 為底，保留簡體字形（無簡轉繁）；模組 ID `changzi_noto_cjk_plain`
+- **-S**：以 Changzi-Regular-S 為底，簡體碼位連到繁體字形（有詞組轉換）；模組 ID `changzi_noto_cjk`
+- **-W**：以 Changzi-Regular-W 為底，字碼覆蓋與 -S 相同；模組 ID `changzi_noto_cjk_w`
+
+輸出：兩個系統檔名的 `.ttc`、Windows 單檔 `.ttf`、Magisk/KernelSU 模組。詳見 **[noto-replace/README.md](noto-replace/README.md)**；Release `v1.0.1-noto2` 校驗和見 [`noto-replace/SHA256SUMS.txt`](noto-replace/SHA256SUMS.txt)。
 
 **注意**：`.ttc` / `.zip` 檔案約 34 MB，發布為 GitHub Release assets，**不 commit 到 git**。建置需下載多個上游字型（Klee、霞鶩文楷、全字庫、Noto），請在本機執行；本專案無 CI 自動建置。
 
