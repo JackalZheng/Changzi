@@ -54,7 +54,7 @@ for x,(p,i,l,t) in zip((560,420,280,140),((OLD,3,'zh-Hant','「颱風」來了�
 im.save(OUT+'/samples/07_vertical.png'); print('07')
 # serif
 OLD='phone/NotoSerifCJK-Regular.ttc'; NEW=NEWS
-sheet('08_serif_TC.png','宋體檔 NotoSerifCJK 取代版（與黑體檔同字形，行高照 Noto Serif 1151/-286）',[
+sheet('08_serif_TC.png','宋體檔 NotoSerifCJK 取代版（與黑體檔同字形，行高 Option 1A 1044/-282）',[
  ('宋體 TC','臺灣的天氣很好，我們一起去台北101吃牛肉麵！',3,'zh-Hant'),
  ('宋體 JP','今日は東京で天気予報を見ました。',0,'ja'),
  ('宋體 KR','대한민국 서울특별시 안녕하세요.',1,'ko')])

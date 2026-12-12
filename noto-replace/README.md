@@ -1,6 +1,6 @@
 # 常字 CJK — Android Noto CJK 取代版
 
-**Changzi-NotoReplace** 是以常字（Changzi）為基底、完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型專案。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）與行高度量，補字優先序為：**常字 → Klee One SemiBold（JP 面日文假名）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（最後備援）**。
+**Changzi-NotoReplace** 是以常字（Changzi）為基底、完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型專案。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）；行高改採 Option 1A（與上游 IansuiMOE／Changzi-S 一致的 `1044/-282`），補字優先序為：**常字 → Klee One SemiBold（JP 面日文假名）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（最後備援）**。
 
 ## 版本
 
@@ -17,10 +17,10 @@
 
 建置後產生：
 
-- `NotoSansCJK-Regular.ttc`（5 面，行高 1160/-288）
-- `NotoSerifCJK-Regular.ttc`（5 面，行高 1151/-286）
+- `NotoSansCJK-Regular.ttc`（5 面，行高 1044/-282，Option 1A）
+- `NotoSerifCJK-Regular.ttc`（5 面，行高 1044/-282，Option 1A）
 - `windows/Changzi-{S|Plain}-CJK-TC-Win.ttf`（單檔 TTF，Windows 用；兩版本家族名不同以避免 GDI 快取衝突）
-- `Changzi-CJK-NotoReplace-module-v*.zip`（Magisk / KernelSU 模組，`--magisk-module` 時生成）
+- `Changzi-CJK-NotoReplace-module-v1.0.1-noto2*.zip`（Magisk / KernelSU 模組，`--magisk-module` 時生成）
 
 ## 建置需求
 
@@ -231,12 +231,15 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 - 遞迴導入規則中的替代字形（確保直排、半形等變體完整）
 - Klee 字形縮放 1.10 倍，GPOS 值同步放大
 
-### 度量與行高
+### 度量與行高（Option 1A）
 
-- **水平度量**（Noto Sans）：hhea ascent 1160, descent -288, lineGap 0；OS/2 typo 880/-120/0；win 1160/288
-- **水平度量**（Noto Serif）：hhea ascent 1151, descent -286, lineGap 0；OS/2 typo 880/-120/0；win 1151/286
+為避免 Android 上採 `sTypo` 算行高的 App（例如知乎資訊流預覽）因 CJK 字形高度超過舊的 1.0 em typo 框而垂直重疊，Sans／Serif 與 Windows TTF 皆統一為上游 IansuiMOE／Changzi-S 行高，並開啟 `USE_TYPO_METRICS`：
+
+- **水平度量**（Sans／Serif／Windows TTF 相同）：hhea ascent 1044, descent -282, lineGap 0；OS/2 sTypo 1044/-282/0；usWin 1044/282
+- **fsSelection**：`0x00c0`（`REGULAR | USE_TYPO_METRICS`；`OS/2.version >= 4`）
 - **垂直度量**：vhea ascent 500, descent -500, lineGap 0
 - **常字垂直原點**：固定 800（tsb + yMax），補字來源會重新計算以對齊此值
+- **Magisk 模組版本**：`v1.0.1-noto2`（`versionCode=10102`）
 
 ## 相關專案
 
@@ -254,4 +257,4 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 ---
 
 **專案維護者**：JackalZheng  
-**最後更新**：2026-12-09
+**最後更新**：2026-12-12

@@ -174,7 +174,7 @@ python3 scripts/validate_naming.py --font-dir fonts_out
 
 ## Changzi-NotoReplace — Android Noto CJK 取代版
 
-**[noto-replace/](noto-replace/)** 子專案提供完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）與行高度量，補字優先序為：**常字 → Klee One SemiBold（JP 面）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（備援）**。
+**[noto-replace/](noto-replace/)** 子專案提供完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）；行高採 Option 1A（`1044/-282`，與 IansuiMOE／Changzi-S 一致），補字優先序為：**常字 → Klee One SemiBold（JP 面）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（備援）**。
 
 提供兩個版本：
 - **-S**：以 Changzi-Regular-S 為底，簡體碼位連到繁體字形（有詞組轉換）

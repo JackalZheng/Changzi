@@ -50,8 +50,29 @@ n.setName(ps, 6, 3, 1, 0x409)
 f['name'] = n
 f['head'].fontRevision = 1.012
 
+# Option 1A: unify hhea / sTypo / usWin (1044/-282/0) + USE_TYPO_METRICS
 o = f['OS/2']
+if o.version < 4:
+    o.version = 4
+o.fsSelection = 0x00c0  # REGULAR | USE_TYPO_METRICS
+o.sTypoAscender = 1044
+o.sTypoDescender = -282
+o.sTypoLineGap = 0
+o.usWinAscent = 1044
+o.usWinDescent = 282
+# CP932 / CP936 / CP949 / CP950 (+ Latin 1)
 o.ulCodePageRange1 |= (1 << 0) | (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20)
+
+h = f['hhea']
+h.ascent = 1044
+h.descent = -282
+h.lineGap = 0
+
+v = f['vhea']
+v.ascent = 500
+v.descent = -500
+v.lineGap = 0
+
 f['head'].macStyle = 0
 
 p = os.path.join(dest, fn)
