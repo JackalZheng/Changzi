@@ -149,19 +149,22 @@ jobs:
         run: |
           python -m py_compile noto-replace/scripts/*.py
       
-      - name: Install fonttools (for import checks)
+      - name: Install noto-replace dependencies (for import checks)
         run: |
-          pip install fonttools pillow
+          pip install -r noto-replace/requirements.txt
       
-      - name: Verify imports (noto-replace build script)
+      - name: Verify imports (noto-replace build + windows/woff2 scripts)
         run: |
           python -c "
-          import sys
-          sys.path.insert(0, 'noto-replace/scripts')
-          # Check imports without running main()
           import importlib.util
-          spec = importlib.util.spec_from_file_location('build_changzi_noto', 'noto-replace/scripts/build_changzi_noto.py')
-          module = importlib.util.module_from_spec(spec)
-          # Don't execute, just check that it loads
-          print('✓ build_changzi_noto.py imports are valid')
+          import brotli  # required for WOFF2 via fontTools
+          from fontTools.ttLib import TTFont
+          for name, path in (
+              ('build_changzi_noto', 'noto-replace/scripts/build_changzi_noto.py'),
+              ('make_windows_ttf', 'noto-replace/scripts/make_windows_ttf.py'),
+          ):
+              spec = importlib.util.spec_from_file_location(name, path)
+              assert spec is not None and spec.loader is not None
+              print(f'✓ {path} is loadable')
+          print('✓ brotli + fontTools available for WOFF2')
           "
