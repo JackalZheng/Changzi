@@ -26,19 +26,24 @@ TTC 內五個面的名稱為「家族名＋面別」：JP 日／KR 韓／SC 簡�
 
 - `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc`（5 面，行高 1044/-282，Option 1A；兩檔內容與內部名稱相同）
 - `windows/Changzi-{Plain|S|W}-CJK-TC-Win.ttf`（單檔 TTF，Windows 用；三版本家族名不同以避免 GDI 快取衝突）
+- `windows/Changzi-{Plain|S|W}-CJK-TC-Win.woff2`（網頁／UserScript 用；與同版 Windows TTF 內容相同，僅壓縮格式不同）
+  - `Changzi-Plain-CJK-TC-Win.woff2`（家族名 `Changzi Plain CJK TC`）
+  - `Changzi-S-CJK-TC-Win.woff2`（家族名 `Changzi-S CJK TC`）
+  - `Changzi-W-CJK-TC-Win.woff2`（家族名 `Changzi-W CJK TC`）
 - Magisk / KernelSU 模組（`--magisk-module` 時生成）：
   - `Changzi-CJK-NotoReplace-module-plain-v1.0.1-noto2.zip`（`changzi_noto_cjk_plain`）
   - `Changzi-CJK-NotoReplace-module-v1.0.1-noto2.zip`（`changzi_noto_cjk`）
   - `Changzi-CJK-NotoReplace-module-W-v1.0.1-noto2.zip`（`changzi_noto_cjk_w`）
 
-發佈於 GitHub Release `v1.0.1-noto2` 的完整資產校驗和見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。
+發佈於 GitHub Release `v1.0.1-noto2` 的完整資產校驗和（含上述 15 個檔案）見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。
 
 ## 建置需求
 
 ### Python 環境
 
 ```bash
-pip install fonttools pillow
+pip install -r requirements.txt
+# 等同：pip install "fonttools[woff]" brotli Pillow
 ```
 
 可選（用於驗證與樣張渲染）：
@@ -143,6 +148,19 @@ python scripts/render_samples.py output
 
 ## 安裝
 
+### 網頁／UserScript
+
+`.woff2` 與同版 Windows TTF 內容相同（只是壓縮格式），可用 `@font-face` 的 `url()` 載入，或作為本機未安裝字型時的備援；已通過 OTS 檢查。例如：
+
+```css
+@font-face {
+  font-family: "Changzi-S CJK TC";
+  src: url("Changzi-S-CJK-TC-Win.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+```
+
 ### Android（Magisk / KernelSU 模組）
 
 **前置準備**：
@@ -228,8 +246,8 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 2. **韓文與日文字形**：來自其他字型（霞鶩文楷 KR、Klee One），並非常字原生字形。
 3. **plain 版本來源**：`IansuiMOE-Regular.ttf` 未公開發布，僅用於生成 plain 版本的預建置檔（Release assets）。
 4. **Windows 字型快取**：雖已改用各自唯一家族名，仍建議清除快取以防混用舊版。
-5. **檔案大小**：每個輸出 `.ttc` 約 **34 MB**（34.3–34.5 MB），Windows `.ttf` 約 34 MB，Magisk 模組 `.zip` 約 68 MB（含兩個系統檔名的 TTC，內容相同）。
-6. **CI／自動建置**：因檔案大小與需下載多個上游字型（總計 100+ MB），本專案**不在 CI 中建置字型**。建置請在本機執行；產出 `.ttc`／`.ttf`／`.zip` 發布為 Release assets，**不 commit 到 git**。Python 腳本的語法檢查已納入 CI。
+5. **檔案大小**：每個輸出 `.ttc` 約 **34 MB**（34.3–34.5 MB），Windows `.ttf` 約 34 MB，對應 `.woff2` 約 12–13 MB，Magisk 模組 `.zip` 約 68 MB（含兩個系統檔名的 TTC，內容相同）。
+6. **CI／自動建置**：因檔案大小與需下載多個上游字型（總計 100+ MB），本專案**不在 CI 中建置字型**。建置請在本機執行；產出 `.ttc`／`.ttf`／`.woff2`／`.zip` 發布為 Release assets，**不 commit 到 git**。Python 腳本的語法檢查已納入 CI。
 
 ## 技術細節
 
