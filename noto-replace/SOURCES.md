@@ -6,9 +6,9 @@
 
 ### Changzi（常字）
 
-- **檔案**：`Changzi-Regular-S.ttf`
+- **檔案**：`Changzi-Regular-S.ttf`、`Changzi-Regular-W.ttf`
 - **版本**：v1.0.1 或更新
-- **用途**：-S 版本的底本
+- **用途**：-S／-W 版本的底本（常字為單一字體／宋體風格；提供 Sans／Serif 兩個系統檔名僅為取代 Android 檔名）
 - **授權**：SIL OFL 1.1（無保留名稱）
 - **下載**：[Changzi Releases](https://github.com/JackalZheng/Changzi/releases)
 

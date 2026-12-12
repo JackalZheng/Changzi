@@ -52,12 +52,12 @@ for x,(p,i,l,t) in zip((560,420,280,140),((OLD,3,'zh-Hant','「颱風」來了�
     f=ImageFont.truetype(p,48,index=i,layout_engine=ImageFont.Layout.RAQM)
     d.text((x,60),t,font=f,fill='black',direction='ttb',language=l)
 im.save(OUT+'/samples/07_vertical.png'); print('07')
-# serif
+# NotoSerifCJK filename drop-in (same single Song-style typeface as NotoSansCJK; dual files only replace both Android names)
 OLD='phone/NotoSerifCJK-Regular.ttc'; NEW=NEWS
-sheet('08_serif_TC.png','宋體檔 NotoSerifCJK 取代版（與黑體檔同字形，行高 Option 1A 1044/-282）',[
- ('宋體 TC','臺灣的天氣很好，我們一起去台北101吃牛肉麵！',3,'zh-Hant'),
- ('宋體 JP','今日は東京で天気予報を見ました。',0,'ja'),
- ('宋體 KR','대한민국 서울특별시 안녕하세요.',1,'ko')])
+sheet('08_serif_TC.png','NotoSerifCJK 檔名取代版（與 NotoSansCJK 檔同為常字單一字體／宋體風格，行高 Option 1A 1044/-282）',[
+ ('Serif 檔名 TC','臺灣的天氣很好，我們一起去台北101吃牛肉麵！',3,'zh-Hant'),
+ ('Serif 檔名 JP','今日は東京で天気予報を見ました。',0,'ja'),
+ ('Serif 檔名 KR','대한민국 서울특별시 안녕하세요.',1,'ko')])
 OLD='phone/NotoSansCJK-Regular.ttc'; NEW=OUT+'/NotoSansCJK-Regular.ttc'
 sheet('09_fill_sources_size_check.png','補字來源大小對齊（每列夾在常字「永」之間）',[
  ('霞鶩文楷 KR：韓文','永갹꾓뎺몜믻쌏쥩즸永대한민국永',1,'ko'),
