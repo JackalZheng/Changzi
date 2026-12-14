@@ -1,3 +1,26 @@
+# Changzi-NotoReplace SHA-256 checksums
+# Filenames only (no paths). Binary fonts are Release assets, not in git.
+
+# --- v1.0.1-noto3 (current) ---
+# https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3
+6aff1086c8e156a0d93ceaca8f6c1507b3fcbcfe21801523d165cff2b46a4795  Changzi-CJK-NotoReplace-module-v1.0.1-noto3.zip
+dffd7f1d6583974145872947a12d92d9c8f84a06bc13dbf1f3cc73788f776e7e  Changzi-CJK-NotoReplace-module-W-v1.0.1-noto3.zip
+13ac094730817b62ba9091d7790d3480e5c179daba66ed5d43fd66cbcfe32340  Changzi-CJK-NotoReplace-module-plain-v1.0.1-noto3.zip
+d93aa4fd2c6c9b2ba233e0a89593d2ee2865763cd25598f08dd77b0733d7a97d  NotoSansCJK-Regular-S.ttc
+e36fb99c2401f7ae622eb38aeeb6766c4891ced2d3964d95671172fcb88f391d  NotoSerifCJK-Regular-S.ttc
+c28e9ec533eeb709a89257e9e4bf112ae2e9469f65c74d20265364106d4ceecb  NotoSansCJK-Regular-W.ttc
+3d46c13353dc319a5c27b56d63effd7ae4ad6dba07ae350c5d0dd0977dc83dcc  NotoSerifCJK-Regular-W.ttc
+2f8845d5a890879c43402771784608c67f1e5118c6077e8be0325a071163c864  NotoSansCJK-Regular-plain.ttc
+fe298fbc8464a43564952b55de0d4bd480e2c5a9358d911eef4b608e46ed1b24  NotoSerifCJK-Regular-plain.ttc
+b5228519e58851c53dd0eec4e79d0236a2ff84cdf5c624d9c0a12ae4c5d5e000  Changzi-S-CJK-TC-Win.ttf
+7067904ce4b7a867696a165e29478f1bd6a8461e8887553c8b25c02878b02451  Changzi-W-CJK-TC-Win.ttf
+e685140cff61896b84a19d119b0907b93abb355caef72631a4e68707a0714ea7  Changzi-Plain-CJK-TC-Win.ttf
+ce8755549b60f27d3704786313bf6fc4b79a8b3215a8843b617c341eb4b54701  Changzi-S-CJK-TC-Win.woff2
+186bc80f39007992168cb2262f0d13f2865d8f68057a80865e36512ce69dc042  Changzi-W-CJK-TC-Win.woff2
+7a8c5d6186ecb93d92c36d646572da0cf66c25ab66ea3f4912dc5e11123a3c72  Changzi-Plain-CJK-TC-Win.woff2
+
+# --- v1.0.1-noto2 (legacy; scripts under scripts/noto2/) ---
+# https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto2
 19fe48a2702140d5a491ec2ecaa2b20d6c036a83775b39ce1891b395b129c863  Changzi-CJK-NotoReplace-module-v1.0.1-noto2.zip
 796083f94eff7a596a9191f2dd6b5501b681e4e9e77f21b2c926fbd1cf9640a4  Changzi-S-CJK-TC-Win.ttf
 8fb6317514053baf592e005bd02ed7695f8e5229f271f67dd6b6c480fa4d9a48  NotoSansCJK-Regular-S.ttc

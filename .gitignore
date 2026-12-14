@@ -9,13 +9,17 @@ __pycache__/
 
 # noto-replace 建置輸出
 noto-replace/output/
-noto-replace/work/fill_plan.json
+noto-replace/work/
 noto-replace/fonts/
+noto-replace/src/
+noto-replace/ref/
+noto-replace/release-noto3/
 noto-replace/**/*.ttc
 noto-replace/**/*.zip
 noto-replace/**/base_cmap.json
 noto-replace/**/stats.json
 noto-replace/**/verify.json
+noto-replace/**/resize.json
 noto-replace/faces/
 noto-replace/windows/*.ttf
 noto-replace/magisk-module/
