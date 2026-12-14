@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Make Windows-oriented single-face TTFs from the TC face of a noto3 build.
+"""Make Windows-oriented single-face TTFs (and WOFF2) from the TC face of a noto3 build.
 Why separate names: Windows (GDI font cache / FontCache service / per-process caches) keys on the face name.
 Builds (plain / -S / -W) used to share the identical face name 'Changzi CJK TC' but have different glyph orders
 (S has 3 extra leading glyphs) -> Explorer mixed glyph ids from one with outlines from the other (+3 shift).
 Every variant/build now gets its own family name, unique-ID (nameID 3) and file name.
 Metrics match Noto Sans CJK (hhea 1160/-288, typo 880/-120, win 1160/288, fsSelection REGULAR only).
-WOFF2 siblings are produced later by mkmod.py when packaging release assets.
+
+Also writes a WOFF2 sibling for web / UserScript use (same glyphs & names as the TTF; requires brotli).
+
 usage: make_windows_ttf.py <build out dir> <variant: plain|S|W> <dest dir> [face index 0-4, default 3]
 """
 import sys, os, datetime
@@ -40,4 +42,11 @@ h = f['hhea']; h.ascent, h.descent, h.lineGap = 1160, -288, 0
 o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap = 880, -120, 0
 o.usWinAscent, o.usWinDescent = 1160, 288
 o.fsSelection = 0x0040  # REGULAR
-p = os.path.join(dest, fn); f.save(p); print(p, os.path.getsize(p), fam_en, '|', fam_zh)
+p = os.path.join(dest, fn)
+f.save(p)
+print(p, os.path.getsize(p), fam_en, '|', fam_zh)
+# WOFF2 counterpart for web / UserScript (@font-face); same content as the TTF, compressed.
+woff2_path = os.path.splitext(p)[0] + '.woff2'
+f.flavor = 'woff2'
+f.save(woff2_path)
+print(woff2_path, os.path.getsize(woff2_path), fam_en, '|', fam_zh)

@@ -551,7 +551,7 @@ def main():
         c.save(os.path.join(OUT, fn), shareTables=True)
         log('ttc', fn, os.path.getsize(os.path.join(OUT, fn)))
     
-    # Windows single-face TTF: unique face name per variant (see make_windows_ttf.py)
+    # Windows single-face TTF + WOFF2: unique face name per variant (see make_windows_ttf.py)
     win_dir = os.path.join(OUT, 'windows')
     script_dir = os.path.dirname(os.path.abspath(__file__))
     make_win_script = os.path.join(script_dir, 'make_windows_ttf.py')
@@ -559,7 +559,7 @@ def main():
         import subprocess
         subprocess.check_call([sys.executable, make_win_script, OUT, VARIANT, win_dir])
     else:
-        log('WARNING: make_windows_ttf.py not found, skipping Windows TTF generation')
+        log('WARNING: make_windows_ttf.py not found, skipping Windows TTF/WOFF2 generation')
     
     # Magisk module
     if args.magisk_module:

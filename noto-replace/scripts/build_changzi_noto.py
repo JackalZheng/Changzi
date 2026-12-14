@@ -415,6 +415,6 @@ os.replace(p0+'.tmp',p0); paths['sans'][0]=p0
 for kind,fn in (('sans','NotoSansCJK-Regular.ttc'),('serif','NotoSerifCJK-Regular.ttc')):
     c=TTCollection(); c.fonts=[TTFont(p,lazy=True) for p in paths[kind]]
     c.save(os.path.join(OUT,fn),shareTables=True); log('ttc',fn,os.path.getsize(os.path.join(OUT,fn)))
-# Windows single-face TTF: unique face name per variant (see make_windows_ttf.py)
+# Windows single-face TTF + WOFF2: unique face name per variant (see make_windows_ttf.py)
 import subprocess; subprocess.check_call([sys.executable,os.path.join(SCRIPT_DIR,'make_windows_ttf.py'),OUT,VARIANT,os.path.join(OUT,'windows')])
 log('done',stats)

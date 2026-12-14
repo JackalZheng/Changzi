@@ -46,14 +46,17 @@ TTC 內五個面的名稱為「家族名＋面別」：JP 日／KR 韓／SC 簡�
 建置後產生（以 -S 為例；plain／-W 同理）：
 
 - `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc`（5 面；度量分別比照 Noto Sans／Serif）
-- `windows/Changzi-{Plain|S|W}-CJK-TC-Win.ttf`（單檔 TTF，Windows 用；度量採 Sans）
-- `Changzi-{Plain|S|W}-CJK-TC-Win.woff2`（由 `mkmod.py` 自 Windows TTF 產生，網頁／UserScript 用）
+- `windows/Changzi-{Plain|S|W}-CJK-TC-Win.ttf`（單檔 TTF，Windows 用；度量採 Sans；三版本家族名不同以避免 GDI 快取衝突）
+- `windows/Changzi-{Plain|S|W}-CJK-TC-Win.woff2`（網頁／UserScript 用；與同版 Windows TTF 內容相同，僅壓縮格式不同；由 `make_windows_ttf.py` 以 fontTools + brotli 產生）
+  - `Changzi-Plain-CJK-TC-Win.woff2`（家族名 `Changzi Plain CJK TC`）
+  - `Changzi-S-CJK-TC-Win.woff2`（家族名 `Changzi-S CJK TC`）
+  - `Changzi-W-CJK-TC-Win.woff2`（家族名 `Changzi-W CJK TC`）
 - Magisk / KernelSU 模組（`scripts/mkmod.py`）：
   - `Changzi-CJK-NotoReplace-module-plain-v1.0.1-noto3.zip`（`changzi_noto_cjk_plain`）
   - `Changzi-CJK-NotoReplace-module-v1.0.1-noto3.zip`（`changzi_noto_cjk`）
   - `Changzi-CJK-NotoReplace-module-W-v1.0.1-noto3.zip`（`changzi_noto_cjk_w`）
 
-發佈於 GitHub Release [`v1.0.1-noto3`](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3) 的完整資產校驗和見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。發佈說明見 [`RELEASE_NOTES_noto3.md`](RELEASE_NOTES_noto3.md)。
+發佈於 GitHub Release [`v1.0.1-noto3`](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3) 的完整資產校驗和（含上述 15 個檔案）見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。發佈說明見 [`RELEASE_NOTES_noto3.md`](RELEASE_NOTES_noto3.md)。
 
 ## 建置需求
 
@@ -171,6 +174,25 @@ python scripts/preview.py \
 
 ## 安裝
 
+### 網頁／UserScript
+
+`.woff2` 與同版 Windows TTF 內容相同（只是壓縮格式），可用 `@font-face` 的 `url()` 載入，或作為本機未安裝字型時的備援；已通過 OTS 檢查。Release 資產見 [`v1.0.1-noto3`](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3)：
+
+- [Changzi-Plain-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-Plain-CJK-TC-Win.woff2)
+- [Changzi-S-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-S-CJK-TC-Win.woff2)
+- [Changzi-W-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-W-CJK-TC-Win.woff2)
+
+例如：
+
+```css
+@font-face {
+  font-family: "Changzi-S CJK TC";
+  src: url("Changzi-S-CJK-TC-Win.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+```
+
 ### Android（Magisk / KernelSU 模組）
 
 **前置準備**：
@@ -203,19 +225,6 @@ python scripts/preview.py \
 5. **再次重新開機**
 6. noMeiryoUI 選對應家族名（例如「常字-S CJK 繁」）→ 套用 → 登出再登入
 
-### 網頁／UserScript
-
-`.woff2` 與同版 Windows TTF 內容相同（只是壓縮格式），可用 `@font-face` 的 `url()` 載入：
-
-```css
-@font-face {
-  font-family: "Changzi-S CJK TC";
-  src: url("Changzi-S-CJK-TC-Win.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-}
-```
-
 ## 樣張
 
 請見 `samples/` 目錄（多為早期建置對照；行高／墨跡以 noto3 Release 預覽圖為準）。
@@ -238,8 +247,8 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 2. **韓文與日文字形**：來自其他字型（霞鶩文楷 KR、Klee One），並非常字原生字形。
 3. **plain 版本來源**：`IansuiMOE-Regular.ttf` 未公開發布，僅用於生成 plain 版本的預建置檔（Release assets）。
 4. **Windows 字型快取**：雖已改用各自唯一家族名，仍建議清除快取以防混用舊版。
-5. **檔案大小**：每個輸出 `.ttc` 約數十 MB，對應 `.woff2` 約 12–13 MB，Magisk 模組 `.zip` 約含兩個系統檔名的 TTC。
-6. **CI／自動建置**：因檔案大小與需下載多個上游字型，本專案**不在 CI 中建置字型**；僅做 Python 語法檢查。產出發布為 Release assets，**不 commit 到 git**。
+5. **檔案大小**：每個輸出 `.ttc` 約數十 MB，Windows `.ttf` 約同量級，對應 `.woff2` 約 12–13 MB，Magisk 模組 `.zip` 約含兩個系統檔名的 TTC。
+6. **CI／自動建置**：因檔案大小與需下載多個上游字型，本專案**不在 CI 中建置字型**。建置請在本機執行；產出 `.ttc`／`.ttf`／`.woff2`／`.zip` 發布為 Release assets，**不 commit 到 git**。Python 腳本的語法檢查已納入 CI。
 
 ## 技術細節
 

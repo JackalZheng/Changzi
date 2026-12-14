@@ -154,10 +154,11 @@ jobs:
         run: |
           pip install -r noto-replace/requirements.txt
       
-      - name: Verify imports (noto-replace build + packaging scripts)
+      - name: Verify imports (noto-replace build + windows/woff2 scripts)
         run: |
           python -c "
           import importlib.util
+          import brotli  # required for WOFF2 via fontTools
           from fontTools.ttLib import TTFont
           for name, path in (
               ('build_changzi_noto', 'noto-replace/scripts/build_changzi_noto.py'),
@@ -171,5 +172,5 @@ jobs:
               spec = importlib.util.spec_from_file_location(name, path)
               assert spec is not None and spec.loader is not None
               print(f'✓ {path} is loadable')
-          print('✓ fontTools available')
+          print('✓ brotli + fontTools available for WOFF2')
           "

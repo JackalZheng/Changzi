@@ -16,7 +16,7 @@ python scripts/noto2/build_changzi_noto.py \
   --magisk-module
 ```
 
-`make_windows_ttf.py` 與 `verify.py` 由建置腳本／手動呼叫，路徑皆相對於本目錄。
+`make_windows_ttf.py`（同時產出 `.ttf` 與 `.woff2`）與 `verify.py` 由建置腳本／手動呼叫，路徑皆相對於本目錄。
 
 ## 與 noto3 的差異（摘要）
 
