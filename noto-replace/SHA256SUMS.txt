@@ -1,7 +1,33 @@
 # Changzi-NotoReplace SHA-256 checksums
 # Filenames only (no paths). Binary fonts are Release assets, not in git.
 
-# --- v1.0.1-noto3 (current) ---
+# --- v2.0.0 (current; noto3-moe + stroke weight +3) ---
+# https://github.com/JackalZheng/Changzi/releases/tag/v2.0.0
+17df5252ec6920c3e64dc6ba0f99e331e32f91eebeb42f78903e3430ff993b74  Changzi-Plain-CJK-TC-Win-v2.0.0.ttf
+4a9ea440db5f304006595e1491528a8d840d4be03b9d8c81c2a8f2080ab57073  Changzi-S-CJK-TC-Win-v2.0.0.ttf
+522c80df65ee500ed79d00767253554c8e81a0a9e888cfa08ccb23c818bd8368  Changzi-W-CJK-TC-Win-v2.0.0.ttf
+c91cac335ea3874547d924fa31e1f46e31cde89619cfebce5758a5b3715577f9  Changzi-S-CJK-TC-Win-v2.0.0.woff2
+abd17d2f8e4f3006389052bd78ad09ef5e41df83b9f1ea41f56f2f593aff4b16  Changzi-CJK-NotoReplace-module-v2.0.0.zip
+
+# --- v1.0.1-noto3-moe ---
+# https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3-moe
+1fb2b55be5a84242b3820273e3ce1f538cab965c4f30a90957f830c332879836  Changzi-CJK-NotoReplace-module-W-v1.0.1-noto3-moe.zip
+50743e2f8fa8d47e5a27159f55b27e4c0d7ef4441355311be1c03f5fe07d9f6f  Changzi-CJK-NotoReplace-module-plain-v1.0.1-noto3-moe.zip
+9648fc5736fd15e819737314bf3c3a687598b6d5e6be2c4f65c715d9c6947a7c  Changzi-CJK-NotoReplace-module-v1.0.1-noto3-moe.zip
+e32baca6f258e0c92a2e399d5e2a5f45f2b0d4b1033b41d73fc935a55faa996f  NotoSansCJK-Regular-S.ttc
+1d39f789696bf8ba153f5f97fac2c052344ca287a1438707581cba15f01ad021  NotoSansCJK-Regular-W.ttc
+f1ca5f90cdaf8c608435e775d93f5421cbd7e09eafb4ce5de29d16e9e421fc53  NotoSansCJK-Regular-plain.ttc
+fd76ca191d5af9dd2f8dd13d6e4a5ed389c6bb2837f57ff0323bc7da684fd795  NotoSerifCJK-Regular-S.ttc
+6201c1f525d94e0f5eae2e9c330b2ccbd9f163b4e84b879f8545f6f5fc382dfb  NotoSerifCJK-Regular-W.ttc
+da803c518447bcee11b74ada4612a0c8ec6e43e2fa8d17623ff1df84909c2b12  NotoSerifCJK-Regular-plain.ttc
+c98da817dad7bdfa05afc338851637768c612151de4c8dac8ff22aa62f717c63  Changzi-Plain-CJK-TC-Win-noto3-moe.ttf
+1579de8811de34eb98ce4308068aa6325815a8ca111d298383a6998dcb722061  Changzi-S-CJK-TC-Win-noto3-moe.ttf
+0c65d604dfecb192ec958399b182926c97ff3c0a4b29934f55a0d4c487f74264  Changzi-W-CJK-TC-Win-noto3-moe.ttf
+b004d6d38bfd92e08ac04698d2b13eae7b1734ce3123257b6d86884ea4741ea4  Changzi-Plain-CJK-TC-Win-noto3-moe.woff2
+5e05ddecfc91d5edc6963b661f086a83819c77dd63af2b78dda251f87ad0af3e  Changzi-S-CJK-TC-Win-noto3-moe.woff2
+ade29c050511857a2f11f39ca8368b279c974a27f8c618e46df4d88e46ccdf3e  Changzi-W-CJK-TC-Win-noto3-moe.woff2
+
+# --- v1.0.1-noto3 ---
 # https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3
 6aff1086c8e156a0d93ceaca8f6c1507b3fcbcfe21801523d165cff2b46a4795  Changzi-CJK-NotoReplace-module-v1.0.1-noto3.zip
 dffd7f1d6583974145872947a12d92d9c8f84a06bc13dbf1f3cc73788f776e7e  Changzi-CJK-NotoReplace-module-W-v1.0.1-noto3.zip
