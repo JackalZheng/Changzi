@@ -2,9 +2,26 @@
 
 **Changzi-NotoReplace** 是以常字（Changzi）為基底、完全取代 Android 系統內建 `NotoSansCJK-Regular.ttc` / `NotoSerifCJK-Regular.ttc` 的衍生字型專案。保留 Noto 的 5 面結構（0 JP、1 KR、2 SC、3 TC、4 HK）。
 
-**現行版本為 [v1.0.1-noto3](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3)**：字形大小與垂直位置比照 Android 原廠 Noto Sans CJK，垂直度量與被取代的 Noto 檔一致。補字優先序為：**常字 → Klee One SemiBold（JP 面日文假名）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（最後備援）**。
+**現行版本為 [v2.0.0](https://github.com/JackalZheng/Changzi/releases/tag/v2.0.0)**（以 noto3-moe 為底、筆畫加粗 +3）。noto3 的基本做法：字形大小與垂直位置比照 Android 原廠 Noto Sans CJK，垂直度量與被取代的 Noto 檔一致。補字優先序為：**常字 → Klee One SemiBold（JP 面日文假名）→ 霞鶩文楷 KR（韓文）→ 霞鶩文楷 TC → 霞鶩文楷 SC → 全字庫正楷 Ext-B → Noto Sans CJK TC（最後備援）**。
 
 > ✅ **實機測試**：JackalZH 已在自己的 Android 手機實機測試 noto3，結果正常。Windows 版沒有另外實機測試。安裝前請先備份，並確認知道如何停用模組。
+
+## v2.0.0 相對於 noto3-moe 改了什麼
+
+> ⚠️ **v2.0.0 尚未在實機測試**：只在電腦上用 HarfBuzz 與 OTS 檢查過。上面的實機測試結果是 noto3 的。
+
+noto3 把 CJK 字形縮成 0.905 倍，筆畫跟著變細約 10%。v2.0.0（內部代號 noto3-moe-b3）把輪廓往外擴，補回粗細：
+
+| 項目 | noto3-moe | v2.0.0 |
+|------|-----------|--------|
+| CJK 筆畫 | 縮放後原樣 | 每側 **+3** 單位（筆畫寬 +6） |
+| 西文等非全形 | 縮放後原樣 | 每側 **+1.5** |
+| 逐字回退 | — | +3 會封住空間、黏筆畫、最小空間 <30%，或面積 <原本／>2.5 倍時，依序退到 2.5、2、1.5、1、0 |
+| 平均筆畫粗細 | 65.9 | **71.9**（原版常字 73.0、Noto 79.7） |
+| 字型版本 | Version 1.013 | **Version 2.000** |
+| 模組版本 | `1.0.1-noto3-moe`／versionCode 10104 | `2.0.0`（`-W`、`-plain`）／versionCode **20000** |
+
+-S／-W 的 CJK 字形：+3 47,756、+2.5 2,428、+2 2,418、+1.5 1,960、+1 1,693、不加粗 1,457（例如 覌 U+898C、煴 U+7174 因面積檢查退到 +1）。字寬、垂直原點、字碼對應、GSUB（簡轉繁詞組）、彎引號、JP 字面都和 noto3-moe 相同。發佈說明見 [`RELEASE_NOTES_v2.0.0.md`](RELEASE_NOTES_v2.0.0.md)。
 
 ## 關於「黑體／宋體」的說明
 
@@ -56,7 +73,9 @@ TTC 內五個面的名稱為「家族名＋面別」：JP 日／KR 韓／SC 簡�
   - `Changzi-CJK-NotoReplace-module-v1.0.1-noto3.zip`（`changzi_noto_cjk`）
   - `Changzi-CJK-NotoReplace-module-W-v1.0.1-noto3.zip`（`changzi_noto_cjk_w`）
 
-發佈於 GitHub Release [`v1.0.1-noto3`](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3) 的完整資產校驗和（含上述 15 個檔案）見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。發佈說明見 [`RELEASE_NOTES_noto3.md`](RELEASE_NOTES_noto3.md)。
+v2.0.0 Release 只提供 5 個檔案：`Changzi-{Plain,S,W}-CJK-TC-Win-v2.0.0.ttf`、`Changzi-S-CJK-TC-Win-v2.0.0.woff2`、`Changzi-CJK-NotoReplace-module-v2.0.0.zip`（-S 模組）。腳本仍可產生 TTC、-W／plain 模組與其他 woff2（見建置步驟 5），但未發佈。
+
+各 Release（v2.0.0、v1.0.1-noto3-moe、v1.0.1-noto3）的完整資產校驗和見 [`SHA256SUMS.txt`](SHA256SUMS.txt)。發佈說明見 [`RELEASE_NOTES_v2.0.0.md`](RELEASE_NOTES_v2.0.0.md)、[`RELEASE_NOTES_noto3.md`](RELEASE_NOTES_noto3.md)。
 
 ## 建置需求
 
@@ -168,6 +187,33 @@ python scripts/preview.py \
   --out-dir release-noto3/preview
 ```
 
+### 5. v2.0.0：筆畫加粗、版本號、模組（需要 `skia-pathops`、`uharfbuzz`、`ots-python`）
+
+以 noto3-moe 的 Release 資產為輸入（`moe_release/` 放 `Changzi-{Plain,S,W}-CJK-TC-Win-noto3-moe.ttf`、`Noto{Sans,Serif}CJK-Regular-{plain,S,W}.ttc` 與三個 noto3-moe 模組 zip）：
+
+```bash
+pip install skia-pathops uharfbuzz ots-python
+
+# 1) 加粗（CJK +3／西文 +1.5，逐字回退；有快取，可分版本跑）
+python scripts/embolden.py --src-dir moe_release --out-dir work/b3 --variants S,W,plain
+
+# 2) 寫入 Version 2.000、改成 v2.0.0 檔名、轉 woff2（其他表逐位元組保留）
+python scripts/set_version.py --in-dir work/b3 --out-dir release-v2.0.0 --version 2.0.0
+
+# 3) 打包模組（以 noto3-moe 模組為樣板；versionCode 20000）
+python scripts/mkmod_v2.py --template-dir moe_release --template-tag v1.0.1-noto3-moe \
+  --font-dir release-v2.0.0 --out-dir release-v2.0.0 --version 2.0.0 --version-code 20000
+
+# 4) 驗證（每個檔案一個行程）
+python scripts/verify_v2.py release-v2.0.0/NotoSansCJK-Regular-S.ttc S --ref-dir moe_release \
+  --win-ttf release-v2.0.0/Changzi-S-CJK-TC-Win-v2.0.0.ttf --ots
+
+# 5) 粗細對比圖
+python scripts/preview_weight.py --out release-v2.0.0/compare_weight_v2.0.0.png \
+  --font "noto3-moe=moe_release/Changzi-S-CJK-TC-Win-noto3-moe.ttf" \
+  --font "v2.0.0=release-v2.0.0/Changzi-S-CJK-TC-Win-v2.0.0.ttf"
+```
+
 ### 重現 noto2（舊版）
 
 見 [`scripts/noto2/README.md`](scripts/noto2/README.md)。
@@ -176,11 +222,9 @@ python scripts/preview.py \
 
 ### 網頁／UserScript
 
-`.woff2` 與同版 Windows TTF 內容相同（只是壓縮格式），可用 `@font-face` 的 `url()` 載入，或作為本機未安裝字型時的備援；已通過 OTS 檢查。Release 資產見 [`v1.0.1-noto3`](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3)：
+`.woff2` 與同版 Windows TTF 內容相同（只是壓縮格式），可用 `@font-face` 的 `url()` 載入，或作為本機未安裝字型時的備援；已通過 OTS 檢查。Release 資產見 [`v2.0.0`](https://github.com/JackalZheng/Changzi/releases/tag/v2.0.0)：
 
-- [Changzi-Plain-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-Plain-CJK-TC-Win.woff2)
-- [Changzi-S-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-S-CJK-TC-Win.woff2)
-- [Changzi-W-CJK-TC-Win.woff2](https://github.com/JackalZheng/Changzi/releases/download/v1.0.1-noto3/Changzi-W-CJK-TC-Win.woff2)
+- [Changzi-S-CJK-TC-Win-v2.0.0.woff2](https://github.com/JackalZheng/Changzi/releases/download/v2.0.0/Changzi-S-CJK-TC-Win-v2.0.0.woff2)
 
 例如：
 
@@ -201,7 +245,7 @@ python scripts/preview.py \
 
 **安裝步驟**：
 1. KernelSU 管理器 → 模組 → 從本機安裝
-2. 選擇對應版本的 `Changzi-CJK-NotoReplace-module-*-v1.0.1-noto3.zip`
+2. 選擇對應版本的 `Changzi-CJK-NotoReplace-module-v2.0.0.zip`（v2.0.0 只發佈 -S 模組；-W／plain 請用 `*-v1.0.1-noto3-moe.zip`）
 3. 重新開機
 4. 檢查：設定、瀏覽器、閱讀 App；測試韓文／日文頁面；粗體中文
 
@@ -212,7 +256,7 @@ python scripts/preview.py \
 - 最後手段：recovery 刪除 `/data/adb/modules/changzi_noto_cjk*`
 
 **注意**：
-- 三個版本的模組 ID 互斥；換版前請先移除其他版本並重開機；**同版本可從 noto2 直接覆蓋安裝 noto3**
+- 三個版本的模組 ID 互斥；換版前請先移除其他版本並重開機；**同版本可直接覆蓋安裝（noto2 → noto3 → noto3-moe → v2.0.0）**
 - 只替換 `.ttc` 檔，**不修改** `fonts.xml`
 - 手動安裝 `.ttc` 時，請把 `-S`／`-W`／`-plain` 後綴去掉，改回原名 `NotoSansCJK-Regular.ttc`／`NotoSerifCJK-Regular.ttc`
 
@@ -221,7 +265,7 @@ python scripts/preview.py \
 1. noMeiryoUI 先套回原字型，登出再登入
 2. 設定 → 個人化 → 字型，解除安裝舊版常字字型
 3. **清除字型快取**（系統管理員 PowerShell）後**重新開機**
-4. 安裝對應版本：`Changzi-Plain-CJK-TC-Win.ttf`／`Changzi-S-CJK-TC-Win.ttf`／`Changzi-W-CJK-TC-Win.ttf`（右鍵 → 為所有使用者安裝）
+4. 安裝對應版本：`Changzi-{Plain,S,W}-CJK-TC-Win-v2.0.0.ttf`（noto3 為不帶版本號的 `Changzi-{Plain,S,W}-CJK-TC-Win.ttf`；右鍵 → 為所有使用者安裝）
 5. **再次重新開機**
 6. noMeiryoUI 選對應家族名（例如「常字-S CJK 繁」）→ 套用 → 登出再登入
 
@@ -277,7 +321,7 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 
 - 主專案：[Changzi 常字](https://github.com/JackalZheng/Changzi)
 - 上游：[芫荽 Iansui](https://github.com/ButTaiwan/iansui)、[Klee One](https://github.com/fontworks-fonts/Klee)、[霞鶩文楷](https://github.com/lxgw/LxgwWenKai)
-- Release：[v1.0.1-noto3](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3)
+- Release：[v2.0.0](https://github.com/JackalZheng/Changzi/releases/tag/v2.0.0)（現行）、[v1.0.1-noto3-moe](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3-moe)、[v1.0.1-noto3](https://github.com/JackalZheng/Changzi/releases/tag/v1.0.1-noto3)
 
 ## 致謝
 
@@ -290,4 +334,4 @@ SIL Open Font License 1.1，全文見 [`licenses/`](licenses/) 目錄。本專�
 ---
 
 **專案維護者**：JackalZH  
-**最後更新**：2026-12-14
+**最後更新**：2026-12-17
